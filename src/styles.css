@@ -245,3 +245,8 @@ main.container.feed-page{padding:0;height:calc(100dvh - 64px);min-height:0}
 .bottom-nav .nav-link{display:grid;place-items:center;padding:0 3px;color:var(--accent);font-size:12px;font-weight:700}
 .bottom-nav .nav-link.active{background:var(--accent);color:var(--surface)}
 .bottom-nav .nav-link.disabled{color:#827874}
+
+.request-overlay{position:fixed;inset:0;z-index:1050;display:grid;place-items:center;background:#231f2066;color:#fff}
+.feed-status{position:absolute;top:12px;left:12px;right:12px;z-index:1;padding:10px;border-radius:8px;background:var(--surface);color:var(--ink)}
+.feed-overlay button.feed-like{pointer-events:auto;border:0;background:transparent;color:inherit}
+.bottom-nav button.nav-link{border:0;background:transparent}

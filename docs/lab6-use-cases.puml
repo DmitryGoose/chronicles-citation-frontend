@@ -1,0 +1,36 @@
+@startuml
+left to right direction
+actor "Гость" as Guest
+actor "Авторизованный пользователь" as User
+actor "Посетитель" as Visitor
+Guest --|> Visitor
+User --|> Visitor
+rectangle "React · Летописные источники" {
+  usecase "Открыть плитку" as Catalog
+  usecase "Фильтровать по году" as Filter
+  usecase "Просматривать ленту" as Feed
+  usecase "Открыть следующую запись" as Next
+  usecase "Войти" as Login
+  usecase "Зарегистрироваться" as Register
+  usecase "Добавить источник" as Add
+  usecase "Создать или открыть черновик" as Draft
+  usecase "Опубликовать свой черновик" as Publish
+  usecase "Удалить свой источник" as Delete
+  usecase "Поставить или снять лайк" as Like
+  usecase "Выйти" as Logout
+}
+Visitor --> Catalog
+Visitor --> Feed
+Guest --> Login
+Guest --> Register
+Filter ..> Catalog : <<extend>>
+Next ..> Feed : <<extend>>
+User --> Add
+User --> Publish
+User --> Delete
+User --> Like
+User --> Logout
+Add ..> Draft : <<include>>
+Delete ..> Catalog : <<extend>>
+Like ..> Feed : <<extend>>
+@enduml
