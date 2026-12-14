@@ -1,4 +1,4 @@
-import { useEffect, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Alert, Button, Form } from 'react-bootstrap';
 import { mediaSource } from '../api/http';
 import { SourceImage } from '../components/SourceImage';
@@ -10,6 +10,18 @@ export function AddPage() {
   const { draft, error, pending } = useAppSelector(s => s.chronicles);
   const busy = pending.length > 0;
   useEffect(() => { void dispatch(loadChronicleDraft()); }, [dispatch]);
+  const [image, setImage] = useState<File | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  useEffect(() => {
+    if (!image || draft) {
+      setPreview(null);
+      return;
+    }
+    const url = URL.createObjectURL(image);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [image, draft]);
+  useEffect(() => { if (draft) setImage(null); }, [draft]);
   function create(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -46,7 +58,12 @@ export function AddPage() {
       <Form.Label htmlFor="name">Название</Form.Label>
       <Form.Control id="name" name="name" maxLength={255} required disabled={busy} />
       <Form.Label htmlFor="image">Изображение</Form.Label>
-      <Form.Control id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required disabled={busy} />
+      <Form.Control id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"
+        onChange={event => setImage((event.target as HTMLInputElement).files?.[0] ?? null)}
+        required disabled={busy} />
+      {preview && <div className="draft-image mb-3">
+        <img src={preview} alt="Предпросмотр выбранного изображения" />
+      </div>}
       <Form.Label htmlFor="video">Короткое видео</Form.Label>
       <Form.Control id="video" name="video" type="file" accept="video/mp4,video/webm" required disabled={busy} />
       <Button type="submit" disabled={busy}>Далее</Button>
