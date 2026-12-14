@@ -16,7 +16,6 @@ function readRoute() {
   return { page: pages && path !== '/feed' ? 'catalog' : path.slice(1) || 'catalog', id: Number.isInteger(id) && id > 0 ? id : undefined };
 }
 export default function App() {
-  const [wide, setWide] = useState(false);
   const [route, setRoute] = useState(readRoute);
   const [logoutError, setLogoutError] = useState('');
   const dispatch = useAppDispatch();
@@ -42,14 +41,7 @@ export default function App() {
     }
   }
   const open = (id: number) => { window.location.hash = '/feed?id=' + id; };
-  return <div className={wide ? "adaptive" : "compact"}>
-    <button type="button" className="layout-switch" aria-pressed={wide}
-      aria-label="Широкий режим" title={wide ? "Мобильный вид" : "Широкий режим"}
-      onClick={() => setWide(!wide)}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true">
-        {wide ? <rect x="6" y="2" width="12" height="20" rx="2" /> : <path d="M3 5h18v14H3z M9 9l-3 3 3 3m6-6 3 3-3 3" />}
-      </svg>
-    </button>
+  return <>
     <Container as="main" aria-busy={busy} className={'mobile-page ' + (route.page === 'feed' ? 'feed-page' : 'content-page')}>
       {logoutError && <Alert variant="danger">{logoutError}</Alert>}
       {route.page === 'feed' ? <FeedPage id={route.id} /> :
@@ -66,5 +58,5 @@ export default function App() {
       </Nav>
     </Navbar>
     {busy && <div className="request-overlay" role="status" aria-label="Загрузка"><Spinner animation="border" /></div>}
-  </div>;
+  </>;
 }

@@ -251,52 +251,18 @@ main.container.feed-page{padding:0;height:calc(100dvh - 64px);min-height:0}
 .feed-overlay button.feed-like{pointer-events:auto;border:0;background:transparent;color:inherit}
 .bottom-nav button.nav-link{border:0;background:transparent}
 
-.layout-switch { display: none; }
-
-@media (min-width: 768px) {
-    .layout-switch {
-        display: grid;
-        place-items: center;
-        position: fixed;
-        top: 16px;
-        right: 8px;
-        width: 40px;
-        height: 40px;
-        border: 1px solid currentColor;
-        border-radius: 12px;
-        background: var(--ink);
-        color: var(--surface);
-    }
-    .layout-switch:hover, .layout-switch:focus-visible { background: var(--accent); }
-    .adaptive main.container.mobile-page, .adaptive .bottom-nav.navbar { width: calc(100% - 112px); }
-}
-
-.compact { container-type: inline-size; max-width: 390px; margin-inline: auto; }
-.adaptive { container-type: inline-size; }
-
-@container (min-width: 768px) {
-    main.container.mobile-page, .bottom-nav.navbar { width: 100%; max-width: 960px; }
-    main.container.content-page { padding: 32px 28px 96px; }
-    .source-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .source-grid .card > img { height: 180px; }
-    .source-grid .card-title { font-size: 18px; }
-    .year-filter { grid-template-columns: 1fr 180px; column-gap: 16px; }
-    .year-filter label { grid-column: 1 / -1; }
-    .year-filter .form-control { margin-bottom: 0; }
-    .content-page .panel { max-width: 640px; margin-inline: auto; padding: 24px; }
-    .draft-image, .draft-image img { height: 320px; }
-    .feed-media { object-fit: contain; }
-    .feed-overlay { padding: 32px; grid-template-columns: 1fr 116px; gap: 32px; }
-    .feed-copy h1 { font-size: 28px; }
-    .feed-copy p, .feed-copy summary, .bottom-nav .nav-link { font-size: 16px; }
+@media (max-width: 389px) {
+    .year-filter, .content-page .panel { min-width: 0; }
+    .year-filter input, .content-page .form-control { min-width: 0; max-width: 100%; }
+    .source-grid .card-title, .feed-copy, .panel h2 { overflow-wrap: anywhere; }
     .feed-copy details p { max-height: 28dvh; overflow-y: auto; }
 }
 
-@container (min-width: 1024px) {
-    main.container.mobile-page, .bottom-nav.navbar { max-width: 1140px; }
-    .source-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
-    .source-grid .card > img { height: 200px; }
-    .feed-overlay { padding: 48px; }
-    .feed-copy { max-width: 600px; }
-    .content-page .panel { max-width: 720px; }
+@media (max-width: 359px) {
+    .source-grid { grid-template-columns: minmax(0, 1fr); }
+    .year-filter, .content-page .panel { padding: 12px; }
+    .feed-overlay { grid-template-columns: minmax(0, 1fr) 80px; gap: 8px; padding: 16px 10px; }
+    .feed-copy h1 { font-size: 19px; }
+    .bottom-nav .navbar-nav { grid-template-columns: 1fr 1.4fr 1fr 1fr; }
+    .bottom-nav .nav-link { font-size: 11px; }
 }
