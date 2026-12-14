@@ -27,28 +27,35 @@ function offline(error: unknown, signedIn: boolean) {
   return !signedIn && axios.isAxiosError(error) &&
     (!error.response || error.response.status >= 500);
 }
+const pages = import.meta.env.MODE === 'pages';
 const thunk = createAsyncThunk.withTypes<{ state: RootState; rejectValue: string }>();
 export const loadChronicles = thunk('chronicles/list', async (_, { getState, rejectWithValue }) => {
   const { filter, auth } = getState();
   const signedIn = !!auth.user;
   const year = filter.year;
+  const mockList = () => ({ items: chronicles.filter(item => year === null || year === item.startYear).map(mock), mock: true });
+  if (pages) return mockList();
   try {
     return { items: (await chroniclesApi.listChronicles(year ?? undefined)).map(item => source(item, signedIn)), mock: false };
   } catch (error) {
     if (!offline(error, signedIn)) return rejectWithValue(errorMessage(error));
-    return { items: chronicles.filter(item => year === null || year === item.startYear).map(mock), mock: true };
+    return mockList();
   }
 });
 export const loadChronicleFeed = thunk('chronicles/feed', async (
   { id, next }: { id?: number; next?: boolean }, { getState, rejectWithValue }
 ) => {
   const signedIn = !!getState().auth.user;
+  const mockFeed = () => {
+    const index = Math.max(0, chronicles.findIndex(item => item.id === id));
+    return { item: mock(chronicles[(index + (next ? 1 : 0)) % chronicles.length]), mock: true };
+  };
+  if (pages) return mockFeed();
   try {
     return { item: source(await chroniclesApi.getFeed(id, next), signedIn), mock: false };
   } catch (error) {
     if (!offline(error, signedIn)) return rejectWithValue(errorMessage(error));
-    const index = Math.max(0, chronicles.findIndex(item => item.id === id));
-    return { item: mock(chronicles[(index + (next ? 1 : 0)) % chronicles.length]), mock: true };
+    return mockFeed();
   }
 });
 export const loadChronicleDraft = thunk('chronicles/draft', async (_, { rejectWithValue }) => {

@@ -8,10 +8,12 @@ import { setAuthPending, signedOut, useAppDispatch, useAppSelector } from './sto
 import { chroniclesSlice } from './store/chronicles';
 import { errorMessage, http } from './api/http';
 
+const pages = import.meta.env.MODE === 'pages';
+
 function readRoute() {
   const [path, query] = window.location.hash.slice(1).split('?');
   const id = Number(new URLSearchParams(query).get('id'));
-  return { page: path.slice(1) || 'catalog', id: Number.isInteger(id) && id > 0 ? id : undefined };
+  return { page: pages && path !== '/feed' ? 'catalog' : path.slice(1) || 'catalog', id: Number.isInteger(id) && id > 0 ? id : undefined };
 }
 export default function App() {
   const [route, setRoute] = useState(readRoute);
@@ -52,7 +54,7 @@ export default function App() {
         <Nav.Link disabled={busy || !user} active={route.page === 'add' && !!user} href="#/add">Добавление</Nav.Link>
         <Nav.Link disabled={busy} active={route.page === 'catalog'} href="#/catalog">Плитка</Nav.Link>
         {user ? <Nav.Link as="button" disabled={busy} onClick={logout}>Выход</Nav.Link> :
-          <Nav.Link disabled={busy} active={route.page === 'login'} href="#/login">Вход</Nav.Link>}
+          <Nav.Link disabled={busy || pages} active={route.page === 'login'} href="#/login">Вход</Nav.Link>}
       </Nav>
     </Navbar>
     {busy && <div className="request-overlay" role="status" aria-label="Загрузка"><Spinner animation="border" /></div>}
